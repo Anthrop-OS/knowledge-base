@@ -1,0 +1,11 @@
+{
+  "showLineNumber": true,
+  "strictLineBreaks": true,
+  "defaultViewMode": "source",
+  "livePreview": true,
+  "showFrontmatter": true,
+  "tabSize": 2,
+  "readableLineLength": true,
+  "spellcheck": false,
+  "autoConvertHtml": false
+}

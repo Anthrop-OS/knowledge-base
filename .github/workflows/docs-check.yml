@@ -1,0 +1,29 @@
+name: Knowledge Base Consistency
+
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'src/**'
+      - 'CLAUDE.md'
+
+jobs:
+  doc-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run consistency check
+        run: bash scripts/ci/doc-consistency.sh
+
+      - name: Run ownership check
+        if: always()
+        run: bash scripts/ci/ownership-check.sh
+        env:
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+
+      - name: Run portability check
+        if: always()
+        run: bash scripts/ci/portability-check.sh
